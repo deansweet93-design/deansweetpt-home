@@ -4,7 +4,7 @@
 // { email, source, movement, url } from the exercise ladder, or
 // { email, name, source, tier, shirt_size } from the Summer Series waitlist,
 // { email, name, source, pu_stage, pu_limiter, pu_score, pu_url } from the
-// first pull-up guide,
+// first pull-up guide, { email, name, source } from the December guide,
 // and adds the person to MailerLite as an ACTIVE subscriber — no double opt-in.
 //
 // SECURITY: the API key is read from process.env.MAILERLITE_API_KEY, which you
@@ -17,7 +17,8 @@ const GROUPS = {
   proteincalc:  "189117175765665178", // Protein Calc
   ladder:       "195991971750217505", // Ladder
   summerseries: "198180674172093718", // Summer Series 001
-  pullup:       "201904895689753646"  // First Pull-Up
+  pullup:       "201904895689753646", // First Pull-Up
+  december:     "203608984315233340"  // December guide (MailerLite group "Christmas Plate")
 };
 
 // The protein calc posts { email, name } with no source, so anything that
