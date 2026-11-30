@@ -27,7 +27,11 @@
   // Already unwrapped on this phone? Skip the wrapping paper (add ?wrap to the URL to see it again).
   // The wrapping paper only shows when scripts run, so it can never trap anyone.
   document.documentElement.classList.add('js');
+  // Links in my emails end in ?unwrapped, so subscribers never get asked for their email again on another device.
+  window.FROM_EMAIL = /[?&]unwrapped\b/.test(location.search);
+  try { if (window.FROM_EMAIL) localStorage.setItem('dsptDec_in', 'true'); } catch(e) {}
   try { if (localStorage.getItem('dsptDec_in') && !/[?&]wrap\b/.test(location.search)) document.documentElement.classList.add('unwrapped'); } catch(e) {}
+  if (window.FROM_EMAIL) document.documentElement.classList.add('unwrapped');
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1534,7 +1538,7 @@
      EMAIL SIGN-UP: shared by the plate calculator and the tips form.
      One sign-up unlocks everything on this phone.
      ========================================================= */
-  var unlocked = !!LS.get('dsptDec_in', false);
+  var unlocked = !!LS.get('dsptDec_in', false) || !!window.FROM_EMAIL;
   var onUnlock = [];
   function subscribe(name, email){
     try {
